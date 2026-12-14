@@ -19,7 +19,9 @@ const F: [string, number, number, number, number, string, number][] = [
 ['Olivenöl',884,0,0,100,'EL',10],['Rapsöl',884,0,0,100,'EL',10],['Mayonnaise',680,1,1.5,75,'EL',15],['Ketchup',112,1,26,0.1,'EL',15],['Honig',304,0.3,82,0,'TL',10],['Marmelade',250,0.4,60,0.1,'TL',15],['Zucker',400,0,100,0,'TL',5],
 ['Zartbitterschokolade 70 %',560,8,33,43,'Riegel',10],['Vollmilchschokolade',535,7.5,57,30,'Riegel',10],['Gummibärchen',343,6.9,77,0.1,'Handvoll',25],['Kartoffelchips',535,6,50,34,'Handvoll',25],['Proteinriegel',350,30,35,10,'Stück',60],
 ['Pizza Margherita',241,10,30,9,'Pizza',350],['Proteinpulver (Whey)',380,78,6,5,'Messlöffel',30],
-['Orangensaft',45,0.7,10,0.2,'Glas',200],['Cola',42,0,10.6,0,'Dose',330],['Bier',43,0.5,3.6,0,'Flasche',500],['Rotwein',85,0.1,2.6,0,'Glas',200]
+['Orangensaft',45,0.7,10,0.2,'Glas',200],['Cola',42,0,10.6,0,'Dose',330],['Bier',43,0.5,3.6,0,'Flasche',500],['Rotwein',85,0.1,2.6,0,'Glas',200],
+// Ergänzungen (immer nur hinten anhängen, die IDs hängen an der Position)
+['Donut glasiert (Lidl)',420,6,48,22,'Stück',58],['Käsestange (Lidl)',333,13,42,11,'Stück',90],['Kaiserbrötchen',270,9,53,2,'Stück',55],
 ]
 
 export const BASE_FOODS: Food[] = F.map((a, i) => ({
