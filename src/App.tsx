@@ -6,6 +6,7 @@ import Goals from './components/Goals'
 import History from './components/History'
 import { useStore } from './store'
 import type { Food } from './types'
+import { parseCode, type ImportItem } from './importcode'
 import { today } from './util'
 
 const Scanner = lazy(() => import('./components/Scanner'))
@@ -14,6 +15,9 @@ type Tab = 'heute' | 'scan' | 'foods' | 'ziele' | 'verlauf'
 const TABS: [Tab, string, string][] = [
   ['heute', 'Tagebuch', '📖'], ['scan', 'Scannen', '▥'], ['foods', 'Lebensmittel', '🥕'], ['ziele', 'Ziele', '🎯'], ['verlauf', 'Verlauf', '📊'],
 ]
+// Link von Claude: …/#add=Name~Gramm~kcal~E~K~F|…
+const LINK_ITEMS: ImportItem[] | null = location.hash.startsWith('#add=') ? parseCode(location.hash) : null
+if (location.hash.startsWith('#add=')) history.replaceState(null, '', location.pathname + location.search + '#heute')
 const fromHash = (): Tab => { const h = location.hash.slice(1) as Tab; return TABS.some(t => t[0] === h) ? h : 'heute' }
 
 export default function App() {
@@ -22,6 +26,8 @@ export default function App() {
   const [day, setDay] = useState(today)
   const [pending, setPending] = useState<Food | null>(null)
   const [prefill, setPrefill] = useState('')
+  const [incoming, setIncoming] = useState<ImportItem[] | null>(LINK_ITEMS)
+  const clearIncoming = useCallback(() => setIncoming(null), [])
   const { needRefresh: [needRefresh], offlineReady: [offlineReady, setOfflineReady], updateServiceWorker } = useRegisterSW()
 
   const setTab = useCallback((t: Tab) => { if (t !== tab) { location.hash = t; } setTabState(t); window.scrollTo(0, 0) }, [tab])
@@ -36,7 +42,7 @@ export default function App() {
       <header className="top"><h1>Ernährung</h1></header>
       <main className="wrap">
         {!ready ? <p className="note">Lade …</p> : <>
-          {tab === 'heute' && <Diary day={day} setDay={setDay} pending={pending} clearPending={clearPending}
+          {tab === 'heute' && <Diary day={day} setDay={setDay} pending={pending} clearPending={clearPending} incoming={incoming} clearIncoming={clearIncoming}
             go={(t, pre) => { if (pre) setPrefill(pre); setTab(t) }} />}
           {tab === 'scan' && <Suspense fallback={<p className="note">Lade Scanner …</p>}><Scanner onUse={use} /></Suspense>}
           {tab === 'foods' && <Foods prefill={prefill} onUse={use} />}

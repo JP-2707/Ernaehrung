@@ -3,12 +3,14 @@ import { useStore } from '../store'
 import type { Entry, Food, MealKey } from '../types'
 import { MEALS, addDays, amountLabel, dayName, defaultMeal, norm, r0, today, total, uid } from '../util'
 import AmountSheet from './AmountSheet'
+import ImportSheet from './ImportSheet'
+import { parseCode, per100, type ImportItem } from '../importcode'
 import Summary from './Summary'
 
-interface Props { day: string; setDay: (d: string) => void; go: (tab: 'scan' | 'foods', prefill?: string) => void; pending: Food | null; clearPending: () => void }
+interface Props { day: string; setDay: (d: string) => void; go: (tab: 'scan' | 'foods', prefill?: string) => void; pending: Food | null; clearPending: () => void; incoming: ImportItem[] | null; clearIncoming: () => void }
 
-export default function Diary({ day, setDay, go, pending, clearPending }: Props) {
-  const { days, allFoods, settings, setDay: saveDay, toast } = useStore()
+export default function Diary({ day, setDay, go, pending, clearPending, incoming, clearIncoming }: Props) {
+  const { days, allFoods, settings, setDay: saveDay, toast, upsertFood } = useStore()
   const entries = days[day] ?? []
   const yesterday = days[addDays(day, -1)] ?? []
   const [q, setQ] = useState('')
@@ -16,6 +18,29 @@ export default function Diary({ day, setDay, go, pending, clearPending }: Props)
   const [editing, setEditing] = useState<Entry | null>(null)
   const [targetMeal, setTargetMeal] = useState<MealKey>(defaultMeal)
   useEffect(() => { if (pending) { setAdding({ food: pending, meal: targetMeal }); clearPending() } }, [pending, clearPending, targetMeal])
+  const [imp, setImp] = useState<ImportItem[] | null>(null)
+  const [paste, setPaste] = useState<string | null>(null)
+  useEffect(() => { if (incoming) { setImp(incoming); clearIncoming() } }, [incoming, clearIncoming])
+  function tryCode(text: string) {
+    const items = parseCode(text)
+    if (!items) { toast('Kein gültiger Code gefunden'); return }
+    setPaste(null); setImp(items)
+  }
+  async function fromClipboard() {
+    try { const t = await navigator.clipboard.readText(); if (parseCode(t)) tryCode(t); else { setPaste(t); toast('Kein Code in der Zwischenablage') } }
+    catch { toast('Kein Zugriff auf die Zwischenablage, bitte unten einfügen') }
+  }
+  function importItems(items: ImportItem[], meal: MealKey, saveFoods: boolean) {
+    const before = entries, d = day, now = Date.now()
+    const add = items.map((it, i) => {
+      const v = per100(it)
+      let foodId: string | undefined
+      if (saveFoods) { const f: Food = { id: uid('c'), n: it.n, v, pn: 'Portion', pg: it.g }; upsertFood(f); foodId = f.id }
+      return { id: uid('e'), foodId, n: it.n, meal, g: Math.round(it.g * 10) / 10, v, t: now + i } as Entry
+    })
+    saveDay(d, [...entries, ...add]); setImp(null)
+    toast(add.length + ' Positionen eingetragen', () => saveDay(d, before))
+  }
   const mealName = MEALS.find(m => m[0] === targetMeal)![1]
 
   const hits = useMemo(() => {
@@ -90,6 +115,16 @@ export default function Diary({ day, setDay, go, pending, clearPending }: Props)
         )}
       </div>
 
+      <div className="sheet-actions" style={{ marginBottom: 12 }}>
+        <button className="sec" onClick={fromClipboard}>Code einfügen</button>
+        <button className="sec" onClick={() => setPaste(paste == null ? '' : null)}>{paste == null ? 'Code eintippen' : 'Schließen'}</button>
+      </div>
+      {paste != null && (
+        <form className="card pastebox" style={{ marginBottom: 14 }} onSubmit={e => { e.preventDefault(); tryCode(paste) }}>
+          <textarea value={paste} onChange={e => setPaste(e.target.value)} placeholder="ERN:Name~Gramm~kcal~Eiweiß~KH~Fett|…" aria-label="Code von Claude" />
+          <button className="pri">Übernehmen</button>
+        </form>
+      )}
       {yesterday.length > 0 && (
         <button className="sec wide" onClick={copyYesterday}>Vortag übernehmen ({yesterday.length} Einträge)</button>
       )}
@@ -118,6 +153,7 @@ export default function Diary({ day, setDay, go, pending, clearPending }: Props)
         )
       })}
 
+      {imp && <ImportSheet items={imp} meal={targetMeal} dayLabel={dayName(day, true)} onClose={() => setImp(null)} onSave={importItems} />}
       {adding && <AmountSheet food={adding.food} meal={adding.meal} onClose={() => setAdding(null)} onSave={r => add(adding.food, r)} />}
       {editing && <AmountSheet entry={editing} meal={editing.meal} onClose={() => setEditing(null)} onSave={r => update(editing, r)} onDelete={() => remove(editing)} />}
     </>

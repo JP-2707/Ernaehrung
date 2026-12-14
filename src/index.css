@@ -129,3 +129,10 @@ tbody tr{cursor:pointer}
 .split{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
 .leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:6px}
+.gram{display:flex;align-items:center;gap:4px;margin:0;width:96px;flex:none}
+.gram input{padding:6px 8px;min-height:38px;text-align:right}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.check input{width:22px;min-height:22px}
+.pastebox{display:grid;gap:8px}
+.pastebox textarea{font:inherit;font-size:14px;min-height:80px;border:1px solid var(--line);background:var(--in);color:var(--ink);border-radius:10px;padding:8px 12px}
+.pri:disabled{opacity:.5}
