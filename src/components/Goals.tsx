@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { ACTIVITY, PRESETS, calculate } from '../calc'
 import { exportAll, importAll, type Backup } from '../db'
 import { useStore } from '../store'
+import SyncCard from './SyncCard'
 import type { Goals as G, MacroPreset, Profile } from '../types'
 import { r0, r1, today } from '../util'
 
 const goalText = (p: number) => p === 0 ? 'Gewicht halten' : p < 0 ? `Abnehmen (${p} %)` : `Zunehmen (+${p} %)`
 
 export default function Goals() {
-  const { settings, setSettings, toast, reload } = useStore()
+  const { settings, setSettings, toast, reload, runSync } = useStore()
   const [g, setG] = useState<Record<keyof G, string>>(() => strG(settings.goals))
   const [p, setP] = useState<Profile>(settings.prof)
   const file = useRef<HTMLInputElement>(null)
@@ -43,7 +44,7 @@ export default function Goals() {
     try {
       const b = JSON.parse(await f.text()) as Backup
       if (!confirm(`Sicherung vom ${new Date(b.exported).toLocaleString('de-DE')} mit ${b.days?.length ?? 0} Tagen laden? Deine aktuellen Daten werden ersetzt.`)) return
-      await importAll(b); await reload(); toast('Daten importiert')
+      await importAll(b); await reload(); runSync(); toast('Daten importiert')
     } catch (e) { toast('Import fehlgeschlagen: ' + ((e as Error).message || 'ungültige Datei')) }
   }
 
@@ -99,9 +100,11 @@ export default function Goals() {
         <p className="note">Grundumsatz nach Mifflin-St Jeor, mit Körperfettanteil nach Katch-McArdle. Die Wochenschätzung rechnet mit 7.700 kcal pro kg. Richtwerte, keine medizinische Beratung.</p>
       </div>
 
+      <SyncCard />
+
       <div className="card">
         <h2>Daten</h2>
-        <p className="note">Alles wird nur auf diesem Gerät gespeichert. Mach ab und zu eine Sicherung, besonders vor dem Löschen der App oder einem Handywechsel.</p>
+        <p className="note">Ohne Sync wird alles nur auf diesem Gerät gespeichert. Mach ab und zu eine Sicherung, besonders vor dem Löschen der App oder einem Handywechsel.</p>
         <div className="sheet-actions">
           <button className="sec" onClick={() => file.current?.click()}>Importieren</button>
           <button className="pri" onClick={doExport}>Als JSON exportieren</button>

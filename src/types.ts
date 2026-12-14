@@ -9,6 +9,8 @@ export interface Food {
   pg?: number // Gramm pro Portion
   barcode?: string
   builtin?: boolean
+  u?: number // zuletzt geändert (für Sync)
+  deleted?: boolean
 }
 
 export interface Entry {
@@ -22,6 +24,7 @@ export interface Entry {
   pn?: string
   pg?: number
   t: number
+  u?: number // zuletzt geändert (für Sync)
 }
 
 export interface Goals { k: number; p: number; c: number; f: number }
@@ -37,5 +40,5 @@ export interface Profile {
   mac: MacroPreset
   ppk: number
 }
-export interface Settings { goals: Goals; prof: Profile; setTouched: boolean }
-export interface Day { date: string; entries: Entry[] }
+export interface Settings { goals: Goals; prof: Profile; setTouched: boolean; u?: number }
+export interface Day { date: string; entries: Entry[]; u?: number; del?: Record<string, number> } // del: gelöschte Eintrags-IDs mit Zeitpunkt

@@ -136,3 +136,8 @@ tbody tr{cursor:pointer}
 .pastebox{display:grid;gap:8px}
 .pastebox textarea{font:inherit;font-size:14px;min-height:80px;border:1px solid var(--line);background:var(--in);color:var(--ink);border-radius:10px;padding:8px 12px}
 .pri:disabled{opacity:.5}
+.steps{padding-left:20px}
+.steps li{margin-bottom:6px}
+.sync-state{font-weight:600;margin:0 0 6px}
+.sync-state small{font-weight:400;color:var(--mut)}
+code{font-size:13px;background:var(--in);padding:1px 4px;border-radius:4px}
