@@ -22,7 +22,7 @@ const F: [string, number, number, number, number, string, number, string?][] = [
 ['Orangensaft',45,0.7,10,0.2,'Glas',200],['Cola',42,0,10.6,0,'Dose',330],['Bier',43,0.5,3.6,0,'Flasche',500],['Rotwein',85,0.1,2.6,0,'Glas',200],
 // Ergänzungen (immer nur hinten anhängen, die IDs hängen an der Position)
 ['Donut glasiert (Lidl)',420,6,48,22,'Stück',58],['Käsestange (Lidl)',333,13,42,11,'Stück',90],['Kaiserbrötchen (Lidl)',270,9,53,2,'Stück',55],
-['ESN Designer Whey',384,74,6.6,4.8,'Shake',30,'4250519647258'],
+['ESN Designer Whey Vanilla Milk',382,77,8,5.3,'Shake',30,'4250519647258'],
 ]
 
 export const BASE_FOODS: Food[] = F.map((a, i) => ({
