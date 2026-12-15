@@ -28,7 +28,7 @@ async function lookup(code: string): Promise<Draft | null> {
 }
 
 export default function Scanner({ onUse }: { onUse: (f: Food) => void }) {
-  const { custom, upsertFood, toast } = useStore()
+  const { allFoods, upsertFood, toast } = useStore()
   const video = useRef<HTMLVideoElement>(null)
   const controls = useRef<IScannerControls | null>(null)
   const [scanning, setScanning] = useState(false)
@@ -43,7 +43,7 @@ export default function Scanner({ onUse }: { onUse: (f: Food) => void }) {
     stop()
     code = code.trim()
     if (!/^\d{6,14}$/.test(code)) { setStatus('Das sieht nicht wie ein Barcode aus.'); return }
-    const known = custom.find(f => f.barcode === code)
+    const known = allFoods.find(f => f.barcode === code)
     if (known) { setStatus(''); toast(known.n + ' ist schon gespeichert'); onUse(known); return }
     if (!navigator.onLine) { setStatus('Du bist offline. Für neue Produkte braucht die App kurz Internet. Du kannst die Werte auch selbst eintragen.'); setDraft({ barcode: code, n: '', k: '', p: '', c: '', f: '', pn: '', pg: '' }); return }
     setStatus('Suche Produkt ' + code + ' …')

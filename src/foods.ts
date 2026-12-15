@@ -1,7 +1,7 @@
 import type { Food } from './types'
 
-// Name, kcal, Eiweiß, Kohlenhydrate, Fett (pro 100 g), Portion, Portion in g
-const F: [string, number, number, number, number, string, number][] = [
+// Name, kcal, Eiweiß, Kohlenhydrate, Fett (pro 100 g), Portion, Portion in g, Barcode (optional)
+const F: [string, number, number, number, number, string, number, string?][] = [
 ['Haferflocken',370,13.5,59,7,'Portion',50],['Müsli (ungesüßt)',360,10,62,6,'Schale',60],['Cornflakes',375,7,84,0.9,'Schale',40],
 ['Vollkornbrot',215,7,38,1.2,'Scheibe',50],['Toastbrot',265,8,49,3.5,'Scheibe',25],['Brötchen',270,9,53,1.5,'Stück',60],['Croissant',410,8,45,21,'Stück',60],['Tortilla-Wrap',310,8.5,52,7.5,'Stück',60],
 ['Reis (gekocht)',130,2.7,28,0.3,'Portion',200],['Reis (roh)',350,7,78,0.6,'Portion',70],['Nudeln (gekocht)',158,5.8,31,0.9,'Portion',250],['Nudeln (roh)',355,12.5,71,1.5,'Portion',100],['Vollkornnudeln (roh)',350,14,64,2.5,'Portion',100],
@@ -22,6 +22,7 @@ const F: [string, number, number, number, number, string, number][] = [
 ['Orangensaft',45,0.7,10,0.2,'Glas',200],['Cola',42,0,10.6,0,'Dose',330],['Bier',43,0.5,3.6,0,'Flasche',500],['Rotwein',85,0.1,2.6,0,'Glas',200],
 // Ergänzungen (immer nur hinten anhängen, die IDs hängen an der Position)
 ['Donut glasiert (Lidl)',420,6,48,22,'Stück',58],['Käsestange (Lidl)',333,13,42,11,'Stück',90],['Kaiserbrötchen (Lidl)',270,9,53,2,'Stück',55],
+['ESN Designer Whey',384,74,6.6,4.8,'Shake',30,'4250519647258'],
 ]
 
 export const BASE_FOODS: Food[] = F.map((a, i) => ({
@@ -30,5 +31,6 @@ export const BASE_FOODS: Food[] = F.map((a, i) => ({
   v: [a[1], a[2], a[3], a[4]],
   pn: a[5],
   pg: a[6],
+  barcode: a[7],
   builtin: true,
 }))
