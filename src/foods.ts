@@ -24,6 +24,7 @@ const F: [string, number, number, number, number, string, number, string?][] = [
 ['Donut glasiert (Lidl)',420,6,48,22,'Stück',58],['Käsestange (Lidl)',333,13,42,11,'Stück',90],['Kaiserbrötchen (Lidl)',270,9,53,2,'Stück',55],
 ['ESN Designer Whey Vanilla Milk',382,77,8,5.3,'Shake',30,'4250519647258'],
 ['Weizenmehl Type 405',343,10,71,1,'EL',10],
+['Sanella (Margarine)',626,0.5,0.5,70,'EL',15],
 ]
 
 export const BASE_FOODS: Food[] = F.map((a, i) => ({
